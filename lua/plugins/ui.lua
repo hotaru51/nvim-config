@@ -138,7 +138,20 @@ return {
     'nvim-telescope/telescope.nvim',
     version = '*',
     config = function()
+      local actions = require 'telescope.actions'
       require('telescope').setup({
+        pickers = {
+          buffers = {
+            mappings = {
+              i = {
+                ['<c-d>'] = actions.delete_buffer,
+              },
+              n = {
+                ['dd'] = actions.delete_buffer,
+              },
+            }
+          }
+        },
         extensions = {
           fzf = {
             fuzzy = true,
@@ -148,7 +161,6 @@ return {
           },
         },
       })
-
       require('telescope').load_extension('fzf')
       require("telescope").load_extension("fidget")
 
